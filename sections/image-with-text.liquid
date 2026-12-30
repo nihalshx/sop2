@@ -1,0 +1,92 @@
+{%- assign s = section.settings -%}
+<section class="section">
+  <div class="wrap split{% if s.flip %} split--flip{% endif %}" data-reveal-group>
+    <div class="split__media" data-reveal>
+      {%- render 'media', image: s.image, fallback: s.demo_image, alt: s.title -%}
+    </div>
+    <div data-reveal>
+      {%- if s.script != blank -%}<p class="promo__script" style="color:var(--sale)">{{ s.script }}</p>{%- endif -%}
+      <h2 class="split__title">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<div class="split__text rte" style="margin-left:0">{{ s.text }}</div>{%- endif -%}
+      {%- if s.button != blank -%}<a class="btn" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.button }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "demo_image",
+      "label": "Sample image",
+      "info": "Shown until an image is chosen.",
+      "default": "demo-banner-summer.jpg",
+      "options": [
+        {
+          "value": "demo-banner-summer.jpg",
+          "label": "Camel coat"
+        },
+        {
+          "value": "demo-banner-tall.jpg",
+          "label": "Trouser suit"
+        },
+        {
+          "value": "demo-cat-coats.jpg",
+          "label": "Trench coat"
+        },
+        {
+          "value": "demo-cat-jeans.jpg",
+          "label": "Denim"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "flip",
+      "label": "Image on the right",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "script",
+      "label": "Script line",
+      "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Clothes made to be worn, not saved for best"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Tell customers who you are, what you make and why. A few honest sentences work better than a slogan.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

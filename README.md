@@ -9,6 +9,16 @@ offer-alert popup. Animations use GSAP 3 (bundled in `assets/`, no CDN).
 Open `demo/index.html`, or host the repository on any static host (Vercel, Netlify,
 Cloudflare Pages, GitHub Pages) — the root `index.html` forwards to `demo/`.
 
+The showcase has eight pages: home, shop, product, bag, about, contact, sign in and 404.
+The home page is the source for the shared header, footer and popup; after editing it, run
+`python3 scripts/build-demo.py` to rebuild the other pages.
+
+## Pages in the theme
+
+Home, product, collection, collection list, cart, search, blog, article, page, 404 and password,
+plus `page.about` and `page.contact` (pick them under a page's Theme template), the classic
+customer account pages (sign in, register, account, order, addresses, reset and activate) and the gift card page.
+
 ## Install on Shopify
 
 - **GitHub:** Online Store → Themes → Add theme → Connect from GitHub, pick this repository and branch.

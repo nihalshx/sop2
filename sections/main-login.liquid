@@ -1,0 +1,32 @@
+<section class="section">
+  <div class="wrap auth">
+    <div id="recover">
+      <h2>{{ 'customer.recover.title' | t }}</h2>
+      <p class="auth__lead">{{ 'customer.recover.text' | t }}</p>
+      {%- form 'recover_customer_password', class: 'form' -%}
+        {%- if form.posted_successfully? -%}<div class="note" role="status">{{ 'customer.recover.success' | t }}</div>{%- endif -%}
+        {%- if form.errors -%}<div class="note note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div><label for="Recover-email">{{ 'general.email' | t }}</label><input id="Recover-email" type="email" name="email" autocomplete="email" required></div>
+        <button class="btn btn--full" type="submit">{{ 'customer.recover.submit' | t }}</button>
+        <div class="form__links"><a href="#login">{{ 'customer.recover.cancel' | t }}</a></div>
+      {%- endform -%}
+    </div>
+    <div id="login">
+      <h1>{{ 'customer.login.title' | t }}</h1>
+      <p class="auth__lead">{{ 'customer.login.text' | t }}</p>
+      {%- form 'customer_login', class: 'form' -%}
+        {%- if form.errors -%}<div class="note note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div><label for="Login-email">{{ 'general.email' | t }}</label><input id="Login-email" type="email" name="customer[email]" autocomplete="email" required></div>
+        <div><label for="Login-password">{{ 'general.password' | t }}</label><input id="Login-password" type="password" name="customer[password]" autocomplete="current-password" required></div>
+        <button class="btn btn--full" type="submit">{{ 'customer.login.submit' | t }}</button>
+        <div class="form__links"><a href="#recover">{{ 'customer.login.forgot' | t }}</a><a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a></div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Login"
+}
+{% endschema %}

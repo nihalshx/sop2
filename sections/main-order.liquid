@@ -1,0 +1,61 @@
+<div class="page-head">
+  <div class="wrap">
+    <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <p class="crumbs">{{ order.created_at | date: format: 'date_at_time' }} · <a href="{{ routes.account_url }}">{{ 'customer.order.back' | t }}</a></p>
+  </div>
+</div>
+<section class="section section--tight">
+  <div class="wrap account">
+    <div>
+      <table class="cart-table">
+        <thead><tr><th>{{ 'cart.product' | t }}</th><th>{{ 'cart.price' | t }}</th><th>{{ 'cart.quantity' | t }}</th><th style="text-align:right">{{ 'cart.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for line_item in order.line_items -%}
+            <tr>
+              <td>
+                <div class="cart-item">
+                  {%- if line_item.image -%}{{ line_item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: line_item.title }}{%- endif -%}
+                  <div><span class="card__title">{{ line_item.title }}</span></div>
+                </div>
+              </td>
+              <td>{{ line_item.final_price | money }}</td>
+              <td>{{ line_item.quantity }}</td>
+              <td style="text-align:right" class="price">{{ line_item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="totals">
+        <div><span>{{ 'cart.subtotal' | t }}</span><span>{{ order.line_items_subtotal_price | money }}</span></div>
+        {%- for discount in order.cart_level_discount_applications -%}
+          <div><span>{{ discount.title }}</span><span>-{{ discount.total_allocated_amount | money }}</span></div>
+        {%- endfor -%}
+        {%- for shipping_method in order.shipping_methods -%}
+          <div><span>{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</span><span>{{ shipping_method.price | money }}</span></div>
+        {%- endfor -%}
+        {%- for tax_line in order.tax_lines -%}
+          <div><span>{{ 'customer.order.tax' | t }} ({{ tax_line.title }})</span><span>{{ tax_line.price | money }}</span></div>
+        {%- endfor -%}
+        <div><span>{{ 'cart.total' | t }}</span><span>{{ order.total_price | money_with_currency }}</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>{{ 'customer.order.billing' | t }}</h2>
+        <p><strong>{{ 'customer.order.payment' | t }}:</strong> {{ order.financial_status_label }}</p>
+        <p>{{ order.billing_address | format_address }}</p>
+      </div>
+      <div class="panel">
+        <h2>{{ 'customer.order.shipping_address' | t }}</h2>
+        <p><strong>{{ 'customer.order.fulfillment' | t }}:</strong> {{ order.fulfillment_status_label }}</p>
+        <p>{{ order.shipping_address | format_address }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order"
+}
+{% endschema %}

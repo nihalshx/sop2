@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In — Velora theme demo</title>
+  <meta name="description" content="Live preview of the Velora Shopify theme: hero slider, offer badges, promo banners and an offer alert popup.">
+  <link rel="preload" href="../assets/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-arrow" viewBox="0 0 26 12"><path d="M0 6h23M18 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 26 12"><path d="M26 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 8 5"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 18c.6-3.6 3.4-5.4 7-5.4s6.400 1.800 7 5.400" fill="none" stroke="currentColor" stroke-width="1.600"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 20 20"><path d="M4 7h12l-1 11H5L4 7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7V5.500a3 3 0 016 0V7" fill="none" stroke="currentColor" stroke-width="1.600"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5H19z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="23" r="2.600" fill="#fff" stroke="currentColor" stroke-width="1.500"/><circle cx="23" cy="23" r="2.600" fill="#fff" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-return" viewBox="0 0 32 32"><path d="M16 4l10 5v14l-10 5-10-5V9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h9a3 3 0 010 6h-3M11 16l3-3M11 16l3 3" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 32 32"><circle cx="16" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="12" r="3.500" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M11.500 18L9 28l7-3.500L23 28l-2.500-10" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 32 32"><path d="M5 14h5v13H5zM10 15l5-10c2.500 0 3.500 1.800 3 4l-1 4h7.500c1.700 0 2.800 1.500 2.400 3.200l-1.900 8c-.3 1.600-1.600 2.800-3.200 2.800H10" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .8l1.600 3.400 3.600.4-2.700 2.500.8 3.600L6 8.900l-3.300 1.800.8-3.600L.8 4.600l3.600-.4z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.500 9.200l2.300 2.300 4.700-4.800" fill="none" stroke="currentColor" stroke-width="1.400"/></symbol>
+</svg>
+
+<!-- Announcement -->
+<div class="announce">
+  Free Shipping On Order Above $25 <a href="collection.html">Shop now</a>
+  <button class="announce__close" data-announce-close aria-label="Dismiss announcement"><svg><use href="#i-close"/></svg></button>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="wrap header__inner">
+    <button class="tool header__burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    <div class="header__brand"><a class="logo" href="index.html">Velora<span>.</span></a></div>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="index.html">Home <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="collection.html"><span class="nav__badge">Sale</span>Shop <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="product.html">Products <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="index.html#offers">Offers <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="about.html">Pages <svg><use href="#i-caret"/></svg></a>
+    </nav>
+    <div class="header__tools">
+      <a class="tool" href="collection.html" aria-label="Search"><svg><use href="#i-search"/></svg></a>
+      <span class="tool__sep" aria-hidden="true"></span>
+      <a class="tool" href="login.html" aria-label="Account"><svg><use href="#i-user"/></svg></a>
+      <a class="tool" href="cart.html" aria-label="Bag"><svg><use href="#i-bag"/></svg><span class="tool__count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="MenuDrawer">
+  <div class="drawer__veil" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__top"><span class="logo">Velora<span>.</span></span><button class="tool" data-drawer-close aria-label="Close menu"><svg style="width:14px;height:14px"><use href="#i-close"/></svg></button></div>
+    <a href="index.html">Home</a>
+    <a href="collection.html">Shop</a>
+    <a href="product.html">Products</a>
+    <a href="index.html#offers">Offers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign in</a>
+    <a href="cart.html">Bag</a>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="wrap auth">
+      <div id="recover">
+        <h2>Reset your password</h2>
+        <p class="auth__lead">Enter your email and we'll send you a reset link.</p>
+        <form class="form" onsubmit="event.preventDefault();this.querySelector('.note').hidden=false">
+          <div class="note" role="status" hidden>We've sent you an email with a link to reset your password.</div>
+          <div><label for="r-email">Email address</label><input id="r-email" type="email" autocomplete="email" required></div>
+          <button class="btn btn--full" type="submit">Send reset link</button>
+          <div class="form__links"><a href="#login">Back to sign in</a></div>
+        </form>
+      </div>
+      <div id="login">
+        <h1>Sign in</h1>
+        <p class="auth__lead">Welcome back. Sign in to see your orders and saved addresses.</p>
+        <form class="form" onsubmit="event.preventDefault();this.querySelector('.note').hidden=false">
+          <div class="note" role="status" hidden>This is a preview — accounts work on the live store.</div>
+          <div><label for="l-email">Email address</label><input id="l-email" type="email" autocomplete="email" required></div>
+          <div><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+          <button class="btn btn--full" type="submit">Sign in</button>
+          <div class="form__links"><a href="#recover">Forgot your password?</a><a href="login.html">Create account</a></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><div class="logo">Velora<span>.</span></div><p>Considered womenswear for every day — delivered free on orders over $25, with easy 7-day returns.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="collection.html">New arrivals</a></li><li><a href="collection.html">Dresses</a></li><li><a href="collection.html">Coats &amp; jackets</a></li><li><a href="index.html#offers">Sale</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="contact.html">Shipping</a></li><li><a href="contact.html">Returns</a></li><li><a href="login.html">My account</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">Our story</a></li><li><a href="about.html">How we work</a></li><li><a href="cart.html">Your bag</a></li><li><a href="404.html">404 page</a></li></ul></div>
+    </div>
+    <div class="footer__bar"><span>© 2026 Velora. Theme demo — imagery is AI generated.</span><span>Built for Shopify Online Store 2.0</span></div>
+  </div>
+</footer>
+
+<!-- Offer popup -->
+<div class="offer" id="OfferPopup" data-delay="3" data-minutes="15" data-code="VELORA20" role="dialog" aria-modal="true" aria-labelledby="OfferTitle">
+  <div class="offer__veil" data-offer-close></div>
+  <div class="offer__card">
+    <button class="offer__close" data-offer-close aria-label="Close offer"><svg><use href="#i-close"/></svg></button>
+    <div class="offer__media">
+      <span class="offer__burst">Extra<strong>20%</strong>Off</span>
+      <img src="../assets/demo-popup.jpg" alt="Delighted shopper holding colourful shopping bags" width="1050" height="1400">
+    </div>
+    <div class="offer__body">
+      <p class="offer__eyebrow">Wait — this one's for you</p>
+      <h2 class="offer__title" id="OfferTitle"><em>20% Off</em><br>Your First Order</h2>
+      <p class="offer__text">Unlock your private code now. It's held for you for the next few minutes only.</p>
+      <div class="offer__timer" aria-hidden="true">
+        <div class="timer__cell"><span class="timer__num" data-offer-m>15</span><span class="timer__lbl">Mins</span></div>
+        <div class="timer__cell"><span class="timer__num" data-offer-s>00</span><span class="timer__lbl">Secs</span></div>
+      </div>
+      <div class="offer__meter"><i></i></div>
+      <p class="offer__left">Your code is reserved until the timer runs out</p>
+      <form class="offer__form" action="#">
+        <label class="visually-hidden" for="offer-email">Email address</label>
+        <input id="offer-email" type="email" name="contact[email]" placeholder="Enter your email" required autocomplete="email">
+        <button class="btn" type="submit">Unlock 20%</button>
+      </form>
+      <div class="offer__code"><b>VELORA20</b><button class="btn" type="button" data-offer-copy data-copied="Copied">Copy code</button></div>
+      <button class="offer__skip" type="button" data-offer-close>No thanks, I'll pay full price</button>
+      <p class="offer__fine">One use per customer. Applies to full-price items.</p>
+    </div>
+  </div>
+</div>
+<button class="offer-tab" id="OfferTab" type="button" aria-label="Reopen your 20% offer">
+  <span class="offer-tab__dot">%</span> Your 20% is waiting <span class="offer-tab__time">15:00</span>
+</button>
+
+<script src="../assets/gsap.min.js"></script>
+<script src="../assets/ScrollTrigger.min.js"></script>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

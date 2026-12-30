@@ -1,0 +1,30 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'gift_card.title' | t: shop: shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="section">
+      <div class="wrap auth" style="text-align:center">
+        <a class="logo" href="{{ shop.url }}">{{ shop.name }}<span>.</span></a>
+        <p class="promo__script" style="color:var(--sale);margin-top:26px">{{ 'gift_card.eyebrow' | t }}</p>
+        <div class="slide__big" style="font-size:clamp(56px,12vw,96px)">{{ gift_card.balance | money }}</div>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="note note--error" style="margin-top:20px">{{ 'gift_card.expired' | t }}</p>
+        {%- endif -%}
+        <div class="offer__code" style="display:flex;margin:26px 0 12px"><b>{{ gift_card.code | format_code }}</b></div>
+        {%- if gift_card.expires_on -%}
+          {%- assign expiry = gift_card.expires_on | date: format: 'date' -%}
+          <p class="crumbs">{{ 'gift_card.expires' | t: date: expiry }}</p>
+        {%- endif -%}
+        <p style="margin:22px 0"><a class="btn" href="{{ shop.url }}">{{ 'general.continue_shopping' | t }}</a></p>
+        <button class="offer__skip" type="button" onclick="window.print()">{{ 'gift_card.print' | t }}</button>
+      </div>
+    </main>
+  </body>
+</html>

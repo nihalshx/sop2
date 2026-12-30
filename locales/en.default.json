@@ -68,5 +68,91 @@
       "copy": "Copy code",
       "copied": "Copied"
     }
+  },
+  "contact": {
+    "name": "Name",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thanks — your message is on its way. We'll reply soon."
+  },
+  "gift_card": {
+    "title": "Your {{ shop }} gift card",
+    "eyebrow": "Here's your gift card",
+    "expired": "This gift card is no longer valid.",
+    "expires": "Expires {{ date }}",
+    "print": "Print this card"
+  },
+  "customer": {
+    "first_name": "First name",
+    "last_name": "Last name",
+    "confirm_password": "Confirm password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to see your orders and saved addresses.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "create": "Create account"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "text": "Enter your email and we'll send you a reset link.",
+      "submit": "Send reset link",
+      "cancel": "Back to sign in",
+      "success": "We've sent you an email with a link to reset your password."
+    },
+    "register": {
+      "title": "Create account",
+      "text": "Save your details for faster checkout and order tracking.",
+      "submit": "Create account",
+      "have_account": "Already have an account? Sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "text": "Enter a new password for your account.",
+      "submit": "Save password"
+    },
+    "activate": {
+      "title": "Activate your account",
+      "text": "Create a password to finish setting up your account.",
+      "submit": "Activate account",
+      "decline": "Decline invitation"
+    },
+    "account": {
+      "title": "My account",
+      "logout": "Sign out",
+      "orders": "Order history",
+      "no_orders": "You haven't placed any orders yet.",
+      "details": "Default address",
+      "view_addresses": "View addresses ({{ count }})"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "number": "Order",
+      "date": "Date",
+      "payment": "Payment",
+      "fulfillment": "Fulfillment",
+      "back": "Back to account",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "billing": "Billing address",
+      "shipping_address": "Shipping address"
+    },
+    "addresses": {
+      "title": "Your addresses",
+      "add": "Add address",
+      "edit": "Edit address",
+      "save": "Save address",
+      "delete": "Delete",
+      "delete_confirm": "Delete this address?",
+      "default": "Set as default address",
+      "default_badge": "Default",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "zip": "Postal code",
+      "country": "Country",
+      "province": "State / Province"
+    }
   }
 }

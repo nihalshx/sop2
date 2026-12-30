@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {}
+    },
+    "craft": {
+      "type": "image-with-text",
+      "settings": {
+        "flip": true,
+        "demo_image": "demo-banner-tall.jpg",
+        "script": "How we work",
+        "title": "Fewer pieces, made properly",
+        "button": ""
+      }
+    },
+    "features": {
+      "type": "feature-icons",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "tint": "peach",
+            "title": "Free Delivery",
+            "text": "On order above $25"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "return",
+            "tint": "pink",
+            "title": "Easy Returns",
+            "text": "7 Day free returns"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "medal",
+            "tint": "peach",
+            "title": "High Quality",
+            "text": "Premium quality products"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "thumb",
+            "tint": "blue",
+            "title": "Security Guarantee",
+            "text": "100% Secured shopping experience"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "story",
+    "craft",
+    "features",
+    "newsletter"
+  ]
+}

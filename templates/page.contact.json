@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "form": {
+      "type": "contact-form",
+      "blocks": {
+        "d1": {
+          "type": "detail",
+          "settings": {
+            "label": "Email",
+            "value": "hello@yourstore.com"
+          }
+        },
+        "d2": {
+          "type": "detail",
+          "settings": {
+            "label": "Hours",
+            "value": "Monday to Friday, 9am – 6pm"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "form"
+  ]
+}

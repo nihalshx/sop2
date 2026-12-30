@@ -1,0 +1,23 @@
+<section class="section">
+  <div class="wrap auth">
+    <h1>{{ 'customer.register.title' | t }}</h1>
+    <p class="auth__lead">{{ 'customer.register.text' | t }}</p>
+    {%- form 'create_customer', class: 'form' -%}
+      {%- if form.errors -%}<div class="note note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="form__row">
+        <div><label for="Register-first">{{ 'customer.first_name' | t }}</label><input id="Register-first" type="text" name="customer[first_name]" autocomplete="given-name"></div>
+        <div><label for="Register-last">{{ 'customer.last_name' | t }}</label><input id="Register-last" type="text" name="customer[last_name]" autocomplete="family-name"></div>
+      </div>
+      <div><label for="Register-email">{{ 'general.email' | t }}</label><input id="Register-email" type="email" name="customer[email]" autocomplete="email" required></div>
+      <div><label for="Register-password">{{ 'general.password' | t }}</label><input id="Register-password" type="password" name="customer[password]" autocomplete="new-password" required></div>
+      <button class="btn btn--full" type="submit">{{ 'customer.register.submit' | t }}</button>
+      <div class="form__links"><a href="{{ routes.account_login_url }}">{{ 'customer.register.have_account' | t }}</a></div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Register"
+}
+{% endschema %}

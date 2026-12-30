@@ -1,0 +1,73 @@
+<section class="section section--tight">
+  <div class="wrap contact">
+    <div class="contact__card">
+      <h2>{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<p style="margin-bottom:14px">{{ section.settings.text }}</p>{%- endif -%}
+      {%- for block in section.blocks -%}
+        <div class="contact__item" {{ block.shopify_attributes }}><b>{{ block.settings.label }}</b><span>{{ block.settings.value }}</span></div>
+      {%- endfor -%}
+    </div>
+    {%- form 'contact', class: 'form' -%}
+      {%- if form.posted_successfully? -%}<div class="note" role="status">{{ 'contact.success' | t }}</div>{%- endif -%}
+      {%- if form.errors -%}<div class="note note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="form__row">
+        <div><label for="Contact-name">{{ 'contact.name' | t }}</label><input id="Contact-name" type="text" name="contact[name]" autocomplete="name"></div>
+        <div><label for="Contact-email">{{ 'general.email' | t }}</label><input id="Contact-email" type="email" name="contact[email]" autocomplete="email" required></div>
+      </div>
+      <div><label for="Contact-phone">{{ 'contact.phone' | t }}</label><input id="Contact-phone" type="tel" name="contact[phone]" autocomplete="tel"></div>
+      <div><label for="Contact-body">{{ 'contact.message' | t }}</label><textarea id="Contact-body" name="contact[body]" required></textarea></div>
+      <div><button class="btn" type="submit">{{ 'contact.send' | t }}</button></div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Get in touch"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Questions about sizing, an order or a return? Send a note and we'll reply within one working day."
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Detail",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Email"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "hello@yourstore.com"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form",
+      "blocks": [
+        {
+          "type": "detail"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
