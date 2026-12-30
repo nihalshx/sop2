@@ -160,10 +160,9 @@ input, select, textarea { font: inherit; }
 .slide__blob--b { width: 60px; height: 60px; left: 27%; top: 9%; background: var(--peach); opacity: .8; }
 .slide__blob--c { width: 22vw; height: 22vw; left: -6vw; bottom: -12vw; background: var(--peach); opacity: .7; }
 .slide__blob--d { width: 12vw; height: 28vw; right: -5vw; top: 22%; background: var(--pink); border-radius: 50% 0 0 50%; }
-.slide__figure { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; mix-blend-mode: multiply; }
-.slide__figure img { height: 96%; width: 100%; object-fit: cover; object-position: top center; }
+.slide__figure { position: relative; z-index: 1; height: 100%; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
+.slide__figure img { height: 96%; width: 100%; object-fit: contain; object-position: bottom center; }
 .slide__figure--right img { height: 100%; }
-.slide--plain .slide__figure { mix-blend-mode: normal; }
 .slide__copy { position: relative; z-index: 2; align-self: center; text-align: center; padding: 20px 10px; }
 .slide__big {
   position: relative; display: inline-block;
