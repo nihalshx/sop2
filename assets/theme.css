@@ -108,7 +108,7 @@ input, select, textarea { font: inherit; }
   padding: 7px 44px;
 }
 .announce a { text-decoration: underline; text-underline-offset: 2px; }
-.announce__close { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; display: grid; place-items: center; }
+.announce__close { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; }
 .announce__close svg { width: 12px; height: 12px; }
 
 /* --- Header -------------------------------------------------------------- */
@@ -182,9 +182,10 @@ input, select, textarea { font: inherit; }
 .slide__off { font-size: clamp(26px, 3vw, 40px); font-weight: 600; color: var(--ink); line-height: 1.2; }
 .slide__title { margin-top: 14px; font-size: clamp(18px, 1.9vw, 26px); font-weight: 600; }
 .slide__text { max-width: 330px; margin: 12px auto 22px; font-size: 12px; color: var(--muted); }
-.hero__dots { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
-.hero__dot { width: 12px; height: 3px; background: rgba(17,17,17,.25); transition: width .3s, background .3s; }
-.hero__dot.is-active { width: 26px; background: var(--ink); }
+.hero__dots { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; z-index: 5; }
+/* 3px bar drawn inside a 36px-tall tap area */
+.hero__dot { box-sizing: content-box; width: 14px; height: 3px; padding: 17px 5px; background: rgba(17,17,17,.25); background-clip: content-box; transition: width .3s, background-color .3s; }
+.hero__dot.is-active { width: 26px; background-color: var(--ink); }
 
 /* --- Features ------------------------------------------------------------ */
 .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
@@ -459,30 +460,30 @@ input, select, textarea { font: inherit; }
   .header__brand { text-align: center; }
   .features { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
   .carousel { grid-auto-columns: calc((100% - 40px) / 3); }
-  .grid-products { grid-template-columns: repeat(3, 1fr); }
-  .promos { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; }
-  .promo--summer { grid-column: 1; }
-  .promo--sale { grid-column: 2; }
-  .promo--tall { grid-column: 2; grid-row: 2; }
-  .promo--beauty { grid-column: 1; grid-row: 2; aspect-ratio: 2; }
-  .promo--beauty .promo__copy { margin-right: 0; }
+  .grid-products { gap: 28px 14px; }
+  .promos { grid-template-columns: 1.5fr 1fr; grid-template-rows: auto auto auto; }
+  .promo--summer { grid-column: 1; grid-row: 1; }
+  .promo--sale { grid-column: 1; grid-row: 2; min-height: 250px; }
+  .promo--tall { grid-column: 2; grid-row: 1 / span 2; }
+  .promo--beauty { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 3.4; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .articles { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
-  .hero__track { height: 620px; }
+  .hero__track { height: 600px; }
   .slide { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
-  .slide__copy { grid-column: 1 / -1; grid-row: 1; padding: 34px 16px 0; }
-  .slide__figure { grid-row: 2; min-height: 0; }
-  .slide__figure img { height: 100%; }
+  .slide__copy { grid-column: 1 / -1; grid-row: 1; padding: 30px 16px 6px; }
+  .slide__figure { grid-row: 2; min-height: 0; overflow: hidden; }
+  .slide__figure img, .slide__figure--right img { height: 100%; object-fit: cover; object-position: top center; }
   .slide__text { margin-bottom: 16px; }
-  .hero__dots { bottom: 14px; }
+  .hero__dots { bottom: 0; }
   .feature { flex-direction: column; text-align: center; gap: 8px; }
   .carousel { grid-auto-columns: calc((100% - 14px) / 2); gap: 14px; }
   .carousel-nav { display: none; }
   .grid-products { grid-template-columns: repeat(2, 1fr); gap: 26px 14px; }
   .card__actions { opacity: 1; transform: none; }
   .promos { grid-template-columns: 1fr; gap: 14px; }
+  .promos { grid-template-rows: none; }
   .promo--summer, .promo--sale, .promo--tall, .promo--beauty { grid-column: 1; grid-row: auto; }
   .promo--summer { aspect-ratio: auto; min-height: 260px; padding: 16px 16px 28px; }
   .promo--sale { min-height: 260px; }
@@ -569,4 +570,18 @@ input, select, textarea { font: inherit; }
   .form__row, .split, .contact, .account { grid-template-columns: 1fr; }
   .split--flip .split__media { order: 0; }
   .split__media::before, .split--flip .split__media::before { inset: 12px -8px -12px 8px; }
+}
+
+/* Smallest phones */
+@media (max-width: 380px) {
+  :root { --gutter: 12px; }
+  .header__inner { gap: 6px; }
+  .logo { font-size: 24px; }
+  .tool { width: 34px; }
+  .tool__sep { display: none; }
+  .slide__big { font-size: 72px; }
+  .grid-products { gap: 22px 10px; }
+  .card__add { font-size: 11px; letter-spacing: .02em; }
+  .timer { gap: 6px; }
+  .offer__body { padding: 22px 16px; }
 }

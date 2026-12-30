@@ -259,7 +259,7 @@ PAGES["about.html"] = ("About Us", "pages", head("About Us", "About") + '''  <se
   </section>
   <section class="section" style="padding-top:0">
     <div class="wrap split split--flip" data-reveal-group>
-      <div class="split__media" data-reveal><img src="''' + A + '''demo-banner-tall.jpg" alt="Model in a white blouse and blush trousers" loading="lazy" width="788" height="1400"></div>
+      <div class="split__media" data-reveal><img src="''' + A + '''demo-banner-tall.jpg" alt="Model in a white blouse and blush trousers" loading="lazy" width="1200" height="2133"></div>
       <div data-reveal>
         <p class="promo__script" style="color:var(--sale)">How we work</p>
         <h2 class="split__title">Fewer pieces, made properly</h2>
