@@ -1,0 +1,46 @@
+{%- assign collection = section.settings.collection -%}
+<section class="section">
+  <div class="wrap">
+    <div class="heading">
+      {%- if section.settings.eyebrow != blank -%}<p class="heading__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="heading__title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="grid-products" data-reveal-group>
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: section.settings.limit -%}
+          {%- render 'product-card', product: product, show_vendor: section.settings.show_vendor -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment %} Sample cards until a collection is chosen {% endcomment -%}
+        {%- render 'demo-card', image: 'demo-product-1.jpg', title: 'Sienna Wrap Dress', vendor: 'Maison Sol', price: '$48.00', compare: '$69.00', sale: '-30%' -%}
+        {%- render 'demo-card', image: 'demo-product-2.jpg', title: 'Cloud Cable Knit', vendor: 'Nord & Fable', price: '$54.00', tag: 'new' -%}
+        {%- render 'demo-card', image: 'demo-product-3.jpg', title: 'Weekend Denim Jacket', vendor: 'Blue Harbor', price: '$63.00', compare: '$79.00', sale: '-20%', tag: 'hot' -%}
+        {%- render 'demo-card', image: 'demo-product-4.jpg', title: 'Rosé Two-Piece Suit', vendor: 'Atelier Rue', price: '$74.00', compare: '$148.00', sale: '-50%' -%}
+        {%- render 'demo-card', image: 'demo-product-5.jpg', title: 'Sage Satin Slip Skirt', vendor: 'Maison Sol', price: '$39.00' -%}
+        {%- render 'demo-card', image: 'demo-product-6.jpg', title: 'Riviera Linen Set', vendor: 'Nord & Fable', price: '$66.00', compare: '$88.00', sale: '-25%' -%}
+        {%- render 'demo-card', image: 'demo-product-7.jpg', title: 'Nightfall Biker Jacket', vendor: 'Atelier Rue', price: '$119.00', tag: 'hot' -%}
+        {%- render 'demo-card', image: 'demo-product-8.jpg', title: 'Marigold Puff Blouse', vendor: 'Blue Harbor', price: '$34.00', compare: '$40.00', sale: '-15%', tag: 'new' -%}
+      {%- endif -%}
+    </div>
+
+    {%- if collection != blank and section.settings.button != blank -%}
+      <p style="text-align:center;margin-top:36px"><a class="btn btn--ghost" href="{{ collection.url }}">{{ section.settings.button }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Premium" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Branded Collection" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Sample products are shown until a collection is chosen." },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 4, "default": 8 },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": true },
+    { "type": "text", "id": "button", "label": "Button label", "default": "View all" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

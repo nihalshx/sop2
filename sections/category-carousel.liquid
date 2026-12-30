@@ -1,0 +1,59 @@
+{%- assign fallbacks = 'demo-cat-jumpsuits.jpg,demo-cat-jeans.jpg,demo-cat-coats.jpg,demo-cat-playsuits.jpg,demo-product-1.jpg,demo-product-2.jpg' | split: ',' -%}
+<section class="section section--tight" data-carousel-section>
+  <div class="wrap">
+    <div class="heading carousel-head">
+      {%- if section.settings.eyebrow != blank -%}<p class="heading__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="heading__title">{{ section.settings.title }}</h2>
+      {%- if section.blocks.size > 4 -%}
+        <div class="carousel-nav">
+          <button type="button" data-carousel-prev aria-label="{{ 'general.previous' | t }}"><svg><use href="#i-arrow-l"/></svg></button>
+          <button type="button" data-carousel-next aria-label="{{ 'general.next' | t }}"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="carousel" data-reveal-group>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign i = forloop.index0 | modulo: 6
+          assign image = block.settings.image | default: col.featured_image
+          assign title = block.settings.title | default: col.title
+        -%}
+        <a class="cat" href="{{ col.url | default: routes.collections_url }}" data-reveal {{ block.shopify_attributes }}>
+          <div class="cat__media">
+            {%- render 'media', image: image, fallback: fallbacks[i], alt: title, sizes: '(min-width: 1024px) 25vw, 50vw' -%}
+          </div>
+          <h3 class="cat__title">{{ title }}</h3>
+          {%- if block.settings.subtitle != blank -%}<p class="cat__sub">{{ block.settings.subtitle }}</p>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category carousel",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Highly Rated" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Exclusive Products" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Jumpsuits" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Starting From $24" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Category carousel", "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }] }
+  ]
+}
+{% endschema %}

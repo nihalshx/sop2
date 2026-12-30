@@ -1,0 +1,50 @@
+<section class="section section--tight">
+  <div class="wrap features" data-reveal-group>
+    {%- for block in section.blocks -%}
+      <div class="feature" data-reveal {{ block.shopify_attributes }}>
+        <span class="feature__icon" style="--tint: var(--{{ block.settings.tint }})"><svg><use href="#i-{{ block.settings.icon }}"/></svg></span>
+        <div>
+          <div class="feature__title">{{ block.settings.title }}</div>
+          <div class="feature__text">{{ block.settings.text }}</div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature icons",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Delivery" },
+            { "value": "return", "label": "Returns" },
+            { "value": "medal", "label": "Quality" },
+            { "value": "thumb", "label": "Guarantee" }
+          ]
+        },
+        {
+          "type": "select", "id": "tint", "label": "Tint", "default": "peach",
+          "options": [
+            { "value": "peach", "label": "Peach" },
+            { "value": "pink", "label": "Pink" },
+            { "value": "blue", "label": "Blue" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free Delivery" },
+        { "type": "text", "id": "text", "label": "Text", "default": "On order above $25" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Feature icons", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }
+  ]
+}
+{% endschema %}

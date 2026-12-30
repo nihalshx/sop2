@@ -1,0 +1,204 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "big": "50%",
+            "small": "Off",
+            "heading": "Top Brands On Offer Price*",
+            "text": "Tailored blazers, easy summer dresses and everyday denim — this week only, while sizes last.",
+            "button": "Shop Now"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "big": "30%",
+            "small": "Off",
+            "heading": "New Season Tailoring",
+            "text": "Soft-shouldered suiting in spring pastels. Mix, match and save on every two-piece set.",
+            "button": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "autoplay": 6
+      }
+    },
+    "features": {
+      "type": "feature-icons",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "tint": "peach",
+            "title": "Free Delivery",
+            "text": "On order above $25"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "return",
+            "tint": "pink",
+            "title": "Easy Returns",
+            "text": "7 Day free returns"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "medal",
+            "tint": "peach",
+            "title": "High Quality",
+            "text": "Premium quality products"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "thumb",
+            "tint": "blue",
+            "title": "Security Guarantee",
+            "text": "100% Secured shopping experience"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-carousel",
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "Jumpsuits",
+            "subtitle": "Starting From $24"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "title": "Jeans",
+            "subtitle": "Starting From $35"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "title": "Coats & Jackets",
+            "subtitle": "Starting From $30"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "title": "Playsuits",
+            "subtitle": "Starting From $15"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "subtitle": "Starting From $29"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "title": "Knitwear",
+            "subtitle": "Starting From $32"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6"
+      ],
+      "settings": {}
+    },
+    "promos": {
+      "type": "promo-banners",
+      "settings": {}
+    },
+    "collection": {
+      "type": "featured-collection",
+      "settings": {}
+    },
+    "deal": {
+      "type": "deal-countdown",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "quote": "Paste a real customer review here. Short, specific reviews about fit, fabric or delivery work best.",
+            "author": "Customer name",
+            "detail": "Verified buyer"
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "quote": "Paste a real customer review here. Short, specific reviews about fit, fabric or delivery work best.",
+            "author": "Customer name",
+            "detail": "Verified buyer"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "rating": 5,
+            "quote": "Paste a real customer review here. Short, specific reviews about fit, fabric or delivery work best.",
+            "author": "Customer name",
+            "detail": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "features",
+    "categories",
+    "promos",
+    "collection",
+    "deal",
+    "reviews",
+    "newsletter"
+  ]
+}

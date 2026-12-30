@@ -1,0 +1,22 @@
+{%- comment -%}
+  Placeholder card shown until a collection is chosen, so a fresh install
+  already looks like the finished storefront.
+  Accepts: image, title, vendor, price, compare, sale, tag
+{%- endcomment -%}
+<article class="card" data-reveal>
+  <div class="card__top">
+    <span class="card__media">
+      <span class="badges">
+        {%- if sale != blank -%}<span class="badge badge--sale">{{ sale }}</span>{%- endif -%}
+        {%- if tag == 'new' -%}<span class="badge badge--new">{{ 'products.new' | t }}</span>{%- endif -%}
+        {%- if tag == 'hot' -%}<span class="badge badge--hot">{{ 'products.hot' | t }}</span>{%- endif -%}
+      </span>
+      <img src="{{ image | asset_url }}" alt="{{ title | escape }}" loading="lazy" width="1050" height="1400">
+    </span>
+  </div>
+  <div class="card__body">
+    <p class="card__vendor">{{ vendor }}</p>
+    <h3 class="card__title">{{ title }}</h3>
+    <p class="price{% if compare != blank %} price--sale{% endif %}">{{ price }}{% if compare != blank %} <s>{{ compare }}</s>{% endif %}</p>
+  </div>
+</article>

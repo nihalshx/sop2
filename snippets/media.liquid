@@ -1,0 +1,13 @@
+{%- comment -%}
+  Renders a merchant-chosen image, or a bundled demo photo when none is set.
+  Accepts: image, fallback (asset filename), alt, loading ('lazy' | 'eager'), sizes
+{%- endcomment -%}
+{%- liquid
+  assign load = loading | default: 'lazy'
+  assign size_attr = sizes | default: '(min-width: 750px) 50vw, 100vw'
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1600 | image_tag: loading: load, widths: '400, 800, 1200, 1600', sizes: size_attr, alt: alt }}
+{%- else -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt | escape }}" loading="{{ load }}" width="1050" height="1400">
+{%- endif -%}

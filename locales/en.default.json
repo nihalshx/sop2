@@ -1,0 +1,72 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "page": "Page {{ page }}",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "search_placeholder": "Search products",
+    "account": "Account",
+    "cart": "Bag",
+    "previous": "Previous",
+    "next": "Next",
+    "email": "Email address",
+    "email_placeholder": "Enter your email",
+    "subscribed": "Thanks — check your inbox for your code.",
+    "continue_shopping": "Continue shopping",
+    "pagination": "Pagination",
+    "not_found": "We can't find that page",
+    "no_results": "No results for “{{ terms }}”",
+    "password": "Password",
+    "enter": "Enter"
+  },
+  "products": {
+    "sold_out": "Sold out",
+    "new": "New",
+    "hot": "Hot",
+    "from": "From",
+    "add_to_bag": "Add to bag",
+    "choose_options": "Choose options",
+    "quantity": "Quantity",
+    "save": "Save {{ percent }}%",
+    "view_image": "View image {{ number }}"
+  },
+  "collections": {
+    "all": "Collections",
+    "sort": "Sort by",
+    "empty": "No products here yet",
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "cart": {
+    "title": "Your bag",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "note": "Taxes and shipping are calculated at checkout.",
+    "update": "Update bag",
+    "checkout": "Check out",
+    "remove": "Remove",
+    "empty": "Your bag is empty"
+  },
+  "sections": {
+    "hero": {
+      "label": "Featured offers",
+      "slide": "Slide {{ number }}"
+    },
+    "timer": {
+      "days": "Days",
+      "hours": "Hours",
+      "mins": "Mins",
+      "secs": "Secs"
+    },
+    "offer": {
+      "copy": "Copy code",
+      "copied": "Copied"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Velora",
+    "theme_version": "1.0.0",
+    "theme_author": "Velora",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_pink",
+        "label": "Pink",
+        "default": "#f5cdd3"
+      },
+      {
+        "type": "color",
+        "id": "color_pink_deep",
+        "label": "Accent pink",
+        "default": "#e7a9b3"
+      },
+      {
+        "type": "color",
+        "id": "color_peach",
+        "label": "Peach",
+        "default": "#f6d7c8"
+      },
+      {
+        "type": "color",
+        "id": "color_blue",
+        "label": "Blue",
+        "default": "#bfdfe6"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge",
+        "default": "#e2384d"
+      },
+      {
+        "type": "color",
+        "id": "color_new",
+        "label": "New badge",
+        "default": "#4f9d3a"
+      }
+    ]
+  },
+  {
+    "name": "Offer badges",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_sale_badge",
+        "label": "Show percentage-off badge",
+        "default": true,
+        "info": "Shown when a product has a compare-at price."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_new_badge",
+        "label": "Show New badge",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "new_badge_days",
+        "label": "Product counts as new for",
+        "min": 7,
+        "max": 90,
+        "step": 1,
+        "unit": "d",
+        "default": 30,
+        "info": "Products tagged new or hot always show their badge."
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

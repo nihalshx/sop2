@@ -1,0 +1,61 @@
+{%- comment -%}
+  Product card with offer badges.
+  Accepts: product, show_vendor (boolean)
+  Badges: "-NN%" when a compare-at price is set, "New" for recently published
+  products or the tag `new`, "Hot" for the tag `hot`, "Sold out" when unavailable.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign saved = product.compare_at_price | minus: product.price
+    assign percent = saved | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+
+  assign is_new = false
+  assign window = settings.new_badge_days | times: 86400
+  assign cutoff = 'now' | date: '%s' | minus: window
+  assign published = product.published_at | date: '%s' | plus: 0
+  if published > cutoff or product.tags contains 'new'
+    assign is_new = true
+  endif
+-%}
+<article class="card" data-reveal>
+  <div class="card__top">
+    <a class="card__media" href="{{ product.url }}">
+      <span class="badges">
+        {%- if product.available == false -%}
+          <span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>
+        {%- else -%}
+          {%- if on_sale and settings.show_sale_badge -%}<span class="badge badge--sale">-{{ percent }}%</span>{%- endif -%}
+          {%- if is_new and settings.show_new_badge -%}<span class="badge badge--new">{{ 'products.new' | t }}</span>{%- endif -%}
+          {%- if product.tags contains 'hot' -%}<span class="badge badge--hot">{{ 'products.hot' | t }}</span>{%- endif -%}
+        {%- endif -%}
+      </span>
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 1024px) 25vw, 50vw', alt: product.featured_media.alt }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </a>
+    {%- if product.available -%}
+      <div class="card__actions">
+        {%- if product.has_only_default_variant -%}
+          <button class="card__add" type="button" data-add="{{ variant.id }}" data-name="{{ product.title | escape }}">{{ 'products.add_to_bag' | t }}</button>
+        {%- else -%}
+          <a class="card__add" href="{{ product.url }}" style="display:grid;place-items:center">{{ 'products.choose_options' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="card__body">
+    {%- if show_vendor -%}<p class="card__vendor">{{ product.vendor }}</p>{%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <p class="price{% if on_sale %} price--sale{% endif %}">
+      {%- if product.price_varies %}{{ 'products.from' | t }} {% endif -%}
+      {{ product.price | money }}
+      {%- if on_sale %} <s>{{ product.compare_at_price | money }}</s>{% endif -%}
+    </p>
+  </div>
+</article>

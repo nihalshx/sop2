@@ -1,0 +1,23 @@
+{%- if section.settings.text != blank -%}
+  <div class="announce">
+    {{ section.settings.text }}
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+    {%- if section.settings.dismissible -%}
+      <button class="announce__close" type="button" data-announce-close aria-label="{{ 'general.close' | t }}"><svg><use href="#i-close"/></svg></button>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Free Shipping On Order Above $25" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop now" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "dismissible", "label": "Show close button", "default": true }
+  ]
+}
+{% endschema %}

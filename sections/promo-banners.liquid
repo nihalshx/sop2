@@ -1,0 +1,74 @@
+{%- assign s = section.settings -%}
+<section class="section section--tight">
+  <div class="wrap promos" data-reveal-group>
+
+    <a class="promo promo--summer" href="{{ s.a_link | default: routes.all_products_collection_url }}" data-reveal>
+      <div class="promo__frame">{%- render 'media', image: s.a_image, fallback: 'demo-banner-summer.jpg', alt: s.a_title -%}</div>
+      <div class="promo__copy">
+        {%- if s.a_script != blank -%}<p class="promo__script">{{ s.a_script }}</p>{%- endif -%}
+        <h3 class="promo__title">{{ s.a_title }}</h3>
+        {%- if s.a_figure != blank -%}<div class="promo__num">{{ s.a_figure }}</div>{%- endif -%}
+        {%- if s.a_button != blank -%}<span class="tile-link">{{ s.a_button }} <svg><use href="#i-arrow"/></svg></span>{%- endif -%}
+      </div>
+    </a>
+
+    <a class="promo promo--sale" href="{{ s.b_link | default: routes.all_products_collection_url }}" data-reveal>
+      <div class="promo__copy">
+        {%- if s.b_script != blank -%}<p class="promo__script">{{ s.b_script }}</p>{%- endif -%}
+        <h3 class="promo__title">{{ s.b_title }}</h3>
+        {%- if s.b_figure != blank -%}<div class="promo__num">{{ s.b_figure | newline_to_br }}</div>{%- endif -%}
+        {%- if s.b_button != blank -%}<span class="tile-link">{{ s.b_button }} <svg><use href="#i-arrow"/></svg></span>{%- endif -%}
+      </div>
+    </a>
+
+    <a class="promo promo--tall" href="{{ s.c_link | default: routes.all_products_collection_url }}" data-reveal>
+      {%- render 'media', image: s.c_image, fallback: 'demo-banner-tall.jpg', alt: s.c_title, sizes: '(min-width: 720px) 25vw, 100vw' -%}
+      {%- if s.c_title != blank -%}<span class="promo__label">{{ s.c_title }}</span>{%- endif -%}
+    </a>
+
+    <a class="promo promo--beauty" href="{{ s.d_link | default: routes.all_products_collection_url }}" data-reveal>
+      {%- render 'media', image: s.d_image, fallback: 'demo-banner-beauty.jpg', alt: '', sizes: '(min-width: 720px) 70vw, 100vw' -%}
+      <div class="promo__copy">
+        {%- if s.d_script != blank -%}<p class="promo__script">{{ s.d_script }}</p>{%- endif -%}
+        <h3 class="promo__title">{{ s.d_title }}</h3>
+        {%- if s.d_button != blank -%}<span class="tile-link tile-link--light">{{ s.d_button }} <svg><use href="#i-arrow"/></svg></span>{%- endif -%}
+      </div>
+    </a>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo banners",
+  "settings": [
+    { "type": "header", "content": "Banner 1 — image and offer" },
+    { "type": "image_picker", "id": "a_image", "label": "Image" },
+    { "type": "text", "id": "a_script", "label": "Script line", "default": "Top Brand" },
+    { "type": "text", "id": "a_title", "label": "Title", "default": "Summer Offer" },
+    { "type": "text", "id": "a_figure", "label": "Offer figure", "default": "20%" },
+    { "type": "text", "id": "a_button", "label": "Button label", "default": "Explore Now" },
+    { "type": "url", "id": "a_link", "label": "Link" },
+
+    { "type": "header", "content": "Banner 2 — clearance" },
+    { "type": "text", "id": "b_script", "label": "Script line", "default": "Clearance Offer" },
+    { "type": "text", "id": "b_title", "label": "Title", "default": "SALE UPTO" },
+    { "type": "textarea", "id": "b_figure", "label": "Offer figure", "default": "50%\nOFF" },
+    { "type": "text", "id": "b_button", "label": "Button label", "default": "Explore Now" },
+    { "type": "url", "id": "b_link", "label": "Link" },
+
+    { "type": "header", "content": "Banner 3 — tall image" },
+    { "type": "image_picker", "id": "c_image", "label": "Image" },
+    { "type": "text", "id": "c_title", "label": "Label", "default": "Summer Trouser Suit" },
+    { "type": "url", "id": "c_link", "label": "Link" },
+
+    { "type": "header", "content": "Banner 4 — wide dark" },
+    { "type": "image_picker", "id": "d_image", "label": "Image" },
+    { "type": "text", "id": "d_script", "label": "Script line", "default": "The Iconic Beauty Brand" },
+    { "type": "text", "id": "d_title", "label": "Title", "default": "Long Wearing Cosmetics" },
+    { "type": "text", "id": "d_button", "label": "Button label", "default": "Explore Now" },
+    { "type": "url", "id": "d_link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Promo banners" }]
+}
+{% endschema %}

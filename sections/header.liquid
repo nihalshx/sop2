@@ -1,0 +1,73 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign badge_on = section.settings.badge_item | downcase
+-%}
+<header class="header">
+  <div class="wrap header__inner">
+    <button class="tool header__burger" type="button" data-drawer-open aria-label="{{ 'general.menu' | t }}"><svg><use href="#i-menu"/></svg></button>
+
+    <div class="header__brand">
+      <a class="logo" href="{{ routes.root_url }}">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager' }}
+        {%- else -%}
+          {{ section.settings.logo_text | default: shop.name }}<span>.</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="nav" aria-label="{{ 'general.menu' | t }}">
+      {%- for link in menu.links -%}
+        {%- assign title_down = link.title | downcase -%}
+        <a class="nav__link{% if link.active or link.child_active %} is-active{% endif %}" href="{{ link.url }}">
+          {%- if section.settings.badge_label != blank and title_down == badge_on -%}
+            <span class="nav__badge">{{ section.settings.badge_label }}</span>
+          {%- endif -%}
+          {{ link.title }}
+          {%- if link.links != blank %} <svg><use href="#i-caret"/></svg>{% endif -%}
+        </a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="header__tools">
+      <a class="tool" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}"><svg><use href="#i-search"/></svg></a>
+      <span class="tool__sep" aria-hidden="true"></span>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="tool" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}"><svg><use href="#i-user"/></svg></a>
+      {%- endif -%}
+      <a class="tool" href="{{ routes.cart_url }}" aria-label="{{ 'general.cart' | t }}">
+        <svg><use href="#i-bag"/></svg><span class="tool__count" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="MenuDrawer">
+  <div class="drawer__veil" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__top">
+      <span class="logo">{{ section.settings.logo_text | default: shop.name }}<span>.</span></span>
+      <button class="tool" type="button" data-drawer-close aria-label="{{ 'general.close' | t }}"><svg style="width:14px;height:14px"><use href="#i-close"/></svg></button>
+    </div>
+    {%- for link in menu.links -%}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- for child in link.links -%}
+        <a href="{{ child.url }}" style="padding-left:16px;font-size:13px;font-weight:400">{{ child.title }}</a>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    { "type": "text", "id": "logo_text", "label": "Logo text", "info": "Used when no logo image is set. Defaults to the shop name." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Menu badge" },
+    { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Sale" },
+    { "type": "text", "id": "badge_item", "label": "Show badge on menu item", "default": "Catalog", "info": "Enter the menu item title exactly, for example Shop or Catalog." }
+  ]
+}
+{% endschema %}

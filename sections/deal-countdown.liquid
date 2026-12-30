@@ -1,0 +1,44 @@
+{%- assign s = section.settings -%}
+<section class="section deal">
+  <div class="wrap deal__inner" data-reveal-group>
+    <div class="deal__media" data-reveal>
+      {%- if s.flag_figure != blank -%}
+        <span class="deal__flag">{{ s.flag_top }}<strong>{{ s.flag_figure }}</strong>{{ s.flag_bottom }}</span>
+      {%- endif -%}
+      {%- render 'media', image: s.image, fallback: 'demo-cat-playsuits.jpg', alt: s.title -%}
+    </div>
+    <div data-reveal>
+      {%- if s.script != blank -%}<p class="promo__script" style="color:var(--sale)">{{ s.script }}</p>{%- endif -%}
+      <h2 class="deal__title">{{ s.title }}</h2>
+      {%- if s.text != blank -%}<p class="deal__text">{{ s.text }}</p>{%- endif -%}
+      <div class="timer" data-countdown data-end="{{ s.end }}">
+        <div class="timer__cell"><span class="timer__num" data-unit="d">00</span><span class="timer__lbl">{{ 'sections.timer.days' | t }}</span></div>
+        <div class="timer__cell"><span class="timer__num" data-unit="h">00</span><span class="timer__lbl">{{ 'sections.timer.hours' | t }}</span></div>
+        <div class="timer__cell"><span class="timer__num" data-unit="m">00</span><span class="timer__lbl">{{ 'sections.timer.mins' | t }}</span></div>
+        <div class="timer__cell"><span class="timer__num" data-unit="s">00</span><span class="timer__lbl">{{ 'sections.timer.secs' | t }}</span></div>
+      </div>
+      {%- if s.button != blank -%}
+        <a class="btn" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.button }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Deal countdown",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "flag_top", "label": "Badge top line", "default": "Save" },
+    { "type": "text", "id": "flag_figure", "label": "Badge figure", "default": "40%" },
+    { "type": "text", "id": "flag_bottom", "label": "Badge bottom line", "default": "this week" },
+    { "type": "text", "id": "script", "label": "Script line", "default": "Deal of the week" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "The Navy Blazer Edit" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "One sharp blazer, three ways to wear it. Pair it with wide-leg trousers for the office or denim for the weekend." },
+    { "type": "text", "id": "end", "label": "Deal ends", "info": "Date and time, for example 2027-01-31T23:59:59. Left empty, the timer runs to the end of the current week." },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Shop the deal" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Deal countdown" }]
+}
+{% endschema %}

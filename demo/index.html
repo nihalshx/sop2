@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velora — Shopify fashion theme demo</title>
+  <meta name="description" content="Live preview of the Velora Shopify theme: hero slider, offer badges, promo banners and an offer alert popup.">
+  <link rel="preload" href="../assets/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-arrow" viewBox="0 0 26 12"><path d="M0 6h23M18 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 26 12"><path d="M26 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 8 5"><path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 18c.6-3.6 3.4-5.4 7-5.4s6.400 1.800 7 5.400" fill="none" stroke="currentColor" stroke-width="1.600"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 20 20"><path d="M4 7h12l-1 11H5L4 7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7V5.500a3 3 0 016 0V7" fill="none" stroke="currentColor" stroke-width="1.600"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5H19z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="23" r="2.600" fill="#fff" stroke="currentColor" stroke-width="1.500"/><circle cx="23" cy="23" r="2.600" fill="#fff" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-return" viewBox="0 0 32 32"><path d="M16 4l10 5v14l-10 5-10-5V9z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h9a3 3 0 010 6h-3M11 16l3-3M11 16l3 3" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 32 32"><circle cx="16" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="12" r="3.500" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M11.500 18L9 28l7-3.500L23 28l-2.500-10" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 32 32"><path d="M5 14h5v13H5zM10 15l5-10c2.500 0 3.500 1.800 3 4l-1 4h7.500c1.700 0 2.800 1.500 2.400 3.200l-1.900 8c-.3 1.600-1.600 2.800-3.200 2.800H10" fill="none" stroke="currentColor" stroke-width="1.500"/></symbol>
+  <symbol id="i-star" viewBox="0 0 12 12"><path d="M6 .8l1.600 3.400 3.600.4-2.700 2.500.8 3.600L6 8.900l-3.300 1.800.8-3.600L.8 4.600l3.600-.4z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.500 9.200l2.300 2.300 4.700-4.800" fill="none" stroke="currentColor" stroke-width="1.400"/></symbol>
+</svg>
+
+<!-- Announcement -->
+<div class="announce">
+  Free Shipping On Order Above $25 <a href="#collection">Shop now</a>
+  <button class="announce__close" data-announce-close aria-label="Dismiss announcement"><svg><use href="#i-close"/></svg></button>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="wrap header__inner">
+    <button class="tool header__burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    <div class="header__brand"><a class="logo" href="#">Velora<span>.</span></a></div>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link is-active" href="#">Home <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="#collection"><span class="nav__badge">Sale</span>Shop <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="#categories">Products <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="#offers">Offers <svg><use href="#i-caret"/></svg></a>
+      <a class="nav__link" href="#reviews">Pages <svg><use href="#i-caret"/></svg></a>
+    </nav>
+    <div class="header__tools">
+      <a class="tool" href="#" aria-label="Search"><svg><use href="#i-search"/></svg></a>
+      <span class="tool__sep" aria-hidden="true"></span>
+      <a class="tool" href="#" aria-label="Account"><svg><use href="#i-user"/></svg></a>
+      <a class="tool" href="#" aria-label="Bag"><svg><use href="#i-bag"/></svg><span class="tool__count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="MenuDrawer">
+  <div class="drawer__veil" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__top"><span class="logo">Velora<span>.</span></span><button class="tool" data-drawer-close aria-label="Close menu"><svg style="width:14px;height:14px"><use href="#i-close"/></svg></button></div>
+    <a href="#" data-drawer-close>Home</a>
+    <a href="#collection" data-drawer-close>Shop</a>
+    <a href="#categories" data-drawer-close>Products</a>
+    <a href="#offers" data-drawer-close>Offers</a>
+    <a href="#reviews" data-drawer-close>Pages</a>
+  </div>
+</div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" data-autoplay="6" aria-roledescription="carousel" aria-label="Featured offers">
+    <div class="hero__track">
+      <div class="slide">
+        <span class="slide__blob slide__blob--a"></span><span class="slide__blob slide__blob--b"></span>
+        <span class="slide__blob slide__blob--c"></span><span class="slide__blob slide__blob--d"></span>
+        <div class="slide__figure slide__figure--left"><img src="../assets/demo-hero-left.jpg" alt="Model in an olive belted blazer" width="1050" height="1400" fetchpriority="high"></div>
+        <div class="slide__copy">
+          <div class="slide__big">50%</div>
+          <div class="slide__off">Off</div>
+          <h1 class="slide__title">Top Brands On Offer Price*</h1>
+          <p class="slide__text">Tailored blazers, easy summer dresses and everyday denim — this week only, while sizes last.</p>
+          <a class="tile-link" href="#collection">Shop Now <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="slide__figure slide__figure--right"><img src="../assets/demo-hero-right.jpg" alt="Two friends in summer dresses and straw hats" width="1050" height="1400"></div>
+      </div>
+      <div class="slide">
+        <span class="slide__blob slide__blob--a" style="background:var(--blue)"></span><span class="slide__blob slide__blob--b"></span>
+        <span class="slide__blob slide__blob--c"></span><span class="slide__blob slide__blob--d" style="background:var(--peach)"></span>
+        <div class="slide__figure slide__figure--left"><img src="../assets/demo-product-4.jpg" alt="Model in a blush pink suit" width="1050" height="1400" loading="lazy"></div>
+        <div class="slide__copy">
+          <div class="slide__big">30%</div>
+          <div class="slide__off">Off</div>
+          <h2 class="slide__title">New Season Tailoring</h2>
+          <p class="slide__text">Soft-shouldered suiting in spring pastels. Mix, match and save on every two-piece set.</p>
+          <a class="tile-link" href="#collection">Shop Now <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="slide__figure slide__figure--right"><img src="../assets/demo-product-6.jpg" alt="Model in white linen with a straw tote" width="1050" height="1400" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="hero__dots">
+      <button class="hero__dot" aria-label="Slide 1"></button>
+      <button class="hero__dot" aria-label="Slide 2"></button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section--tight">
+    <div class="wrap features" data-reveal-group>
+      <div class="feature" data-reveal><span class="feature__icon" style="--tint:var(--peach)"><svg><use href="#i-truck"/></svg></span><div><div class="feature__title">Free Delivery</div><div class="feature__text">On order above $25</div></div></div>
+      <div class="feature" data-reveal><span class="feature__icon" style="--tint:var(--pink)"><svg><use href="#i-return"/></svg></span><div><div class="feature__title">Easy Returns</div><div class="feature__text">7 Day free returns</div></div></div>
+      <div class="feature" data-reveal><span class="feature__icon" style="--tint:var(--peach)"><svg><use href="#i-medal"/></svg></span><div><div class="feature__title">High Quality</div><div class="feature__text">Premium quality products</div></div></div>
+      <div class="feature" data-reveal><span class="feature__icon" style="--tint:var(--blue)"><svg><use href="#i-thumb"/></svg></span><div><div class="feature__title">Security Guarantee</div><div class="feature__text">100% Secured shopping experience</div></div></div>
+    </div>
+  </section>
+
+  <!-- Category carousel -->
+  <section class="section section--tight" id="categories" data-carousel-section>
+    <div class="wrap">
+      <div class="heading carousel-head">
+        <p class="heading__eyebrow">Highly Rated</p>
+        <h2 class="heading__title">Exclusive Products</h2>
+        <div class="carousel-nav">
+          <button data-carousel-prev aria-label="Previous"><svg><use href="#i-arrow-l"/></svg></button>
+          <button data-carousel-next aria-label="Next"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="carousel" data-reveal-group>
+        <a class="cat" href="#collection" data-reveal><div class="cat__media"><img src="../assets/demo-cat-jumpsuits.jpg" alt="" loading="lazy" width="1050" height="1400"></div><h3 class="cat__title">Jumpsuits</h3><p class="cat__sub">Starting From $24</p></a>
+        <a class="cat" href="#collection" data-reveal><div class="cat__media"><img src="../assets/demo-cat-jeans.jpg" alt="" loading="lazy" width="1050" height="1400"></div><h3 class="cat__title">Jeans</h3><p class="cat__sub">Starting From $35</p></a>
+        <a class="cat" href="#collection" data-reveal><div class="cat__media"><img src="../assets/demo-cat-coats.jpg" alt="" loading="lazy" width="1050" height="1400"></div><h3 class="cat__title">Coats &amp; Jackets</h3><p class="cat__sub">Starting From $30</p></a>
+        <a class="cat" href="#collection" data-reveal><div class="cat__media"><img src="../assets/demo-cat-playsuits.jpg" alt="" loading="lazy" width="1050" height="1400"></div><h3 class="cat__title">Playsuits</h3><p class="cat__sub">Starting From $15</p></a>
+        <a class="cat" href="#collection" data-reveal><div class="cat__media"><img src="../assets/demo-product-1.jpg" alt="" loading="lazy" width="1050" height="1400"></div><h3 class="cat__title">Dresses</h3><p class="cat__sub">Starting From $29</p></a>
+        <a class="cat" href="#collection" data-reveal><div class="cat__media"><img src="../assets/demo-product-2.jpg" alt="" loading="lazy" width="1050" height="1400"></div><h3 class="cat__title">Knitwear</h3><p class="cat__sub">Starting From $32</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo banners -->
+  <section class="section section--tight" id="offers">
+    <div class="wrap promos" data-reveal-group>
+      <a class="promo promo--summer" href="#collection" data-reveal>
+        <div class="promo__frame"><img src="../assets/demo-banner-summer.jpg" alt="Model in a camel coat and green beret" loading="lazy" width="1200" height="1200"></div>
+        <div class="promo__copy">
+          <p class="promo__script">Top Brand</p>
+          <h3 class="promo__title">Summer Offer</h3>
+          <div class="promo__num">20%</div>
+          <span class="tile-link">Explore Now <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="promo promo--sale" href="#collection" data-reveal>
+        <div class="promo__copy">
+          <p class="promo__script">Clearance Offer</p>
+          <h3 class="promo__title">SALE UPTO</h3>
+          <div class="promo__num">50%<br>OFF</div>
+          <span class="tile-link">Explore Now <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="promo promo--tall" href="#collection" data-reveal>
+        <img src="../assets/demo-banner-tall.jpg" alt="Model in a white blouse and blush trousers" loading="lazy" width="788" height="1400">
+        <span class="promo__label">Summer Trouser Suit</span>
+      </a>
+      <a class="promo promo--beauty" href="#collection" data-reveal>
+        <img src="../assets/demo-banner-beauty.jpg" alt="" loading="lazy" width="1200" height="675">
+        <div class="promo__copy">
+          <p class="promo__script">The Iconic Beauty Brand</p>
+          <h3 class="promo__title">Long Wearing Cosmetics</h3>
+          <span class="tile-link tile-link--light">Explore Now <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Branded collection -->
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="heading"><p class="heading__eyebrow">Our Premium</p><h2 class="heading__title">Branded Collection</h2></div>
+      <div class="grid-products" data-reveal-group>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--sale">-30%</span></span><img src="../assets/demo-product-1.jpg" alt="Terracotta wrap midi dress" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Sienna Wrap Dress">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Maison Sol</p><h3 class="card__title"><a href="#">Sienna Wrap Dress</a></h3><p class="price price--sale">$48.00 <s>$69.00</s></p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--new">New</span></span><img src="../assets/demo-product-2.jpg" alt="Cream cable-knit sweater" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Cloud Cable Knit">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Nord &amp; Fable</p><h3 class="card__title"><a href="#">Cloud Cable Knit</a></h3><p class="price">$54.00</p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--sale">-20%</span><span class="badge badge--hot">Hot</span></span><img src="../assets/demo-product-3.jpg" alt="Oversized denim jacket" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Weekend Denim Jacket">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Blue Harbor</p><h3 class="card__title"><a href="#">Weekend Denim Jacket</a></h3><p class="price price--sale">$63.00 <s>$79.00</s></p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--sale">-50%</span></span><img src="../assets/demo-product-4.jpg" alt="Blush double-breasted suit" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Rosé Two-Piece Suit">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Atelier Rue</p><h3 class="card__title"><a href="#">Rosé Two-Piece Suit</a></h3><p class="price price--sale">$74.00 <s>$148.00</s></p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><img src="../assets/demo-product-5.jpg" alt="Sage satin slip skirt" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Sage Satin Slip Skirt">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Maison Sol</p><h3 class="card__title"><a href="#">Sage Satin Slip Skirt</a></h3><p class="price">$39.00</p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--sale">-25%</span></span><img src="../assets/demo-product-6.jpg" alt="White linen shirt and trousers" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Riviera Linen Set">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Nord &amp; Fable</p><h3 class="card__title"><a href="#">Riviera Linen Set</a></h3><p class="price price--sale">$66.00 <s>$88.00</s></p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--hot">Hot</span></span><img src="../assets/demo-product-7.jpg" alt="Black leather biker jacket" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Nightfall Biker Jacket">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Atelier Rue</p><h3 class="card__title"><a href="#">Nightfall Biker Jacket</a></h3><p class="price">$119.00</p></div>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card__top"><a class="card__media" href="#"><span class="badges"><span class="badge badge--sale">-15%</span><span class="badge badge--new">New</span></span><img src="../assets/demo-product-8.jpg" alt="Mustard puff-sleeve blouse" loading="lazy" width="1050" height="1400"></a><div class="card__actions"><button class="card__add" data-add data-name="Marigold Puff Blouse">Add to bag</button></div></div>
+          <div class="card__body"><p class="card__vendor">Blue Harbor</p><h3 class="card__title"><a href="#">Marigold Puff Blouse</a></h3><p class="price price--sale">$34.00 <s>$40.00</s></p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deal of the week -->
+  <section class="section deal">
+    <div class="wrap deal__inner" data-reveal-group>
+      <div class="deal__media" data-reveal>
+        <span class="deal__flag">Save<strong>40%</strong>this week</span>
+        <img src="../assets/demo-cat-playsuits.jpg" alt="Model in a navy blazer and camel trousers" loading="lazy" width="1050" height="1400">
+      </div>
+      <div data-reveal>
+        <p class="promo__script" style="color:var(--sale)">Deal of the week</p>
+        <h2 class="deal__title">The Navy Blazer Edit</h2>
+        <p class="deal__text">One sharp blazer, three ways to wear it. Pair it with wide-leg trousers for the office or denim for the weekend — 40% off until Sunday night.</p>
+        <div class="timer" data-countdown>
+          <div class="timer__cell"><span class="timer__num" data-unit="d">00</span><span class="timer__lbl">Days</span></div>
+          <div class="timer__cell"><span class="timer__num" data-unit="h">00</span><span class="timer__lbl">Hours</span></div>
+          <div class="timer__cell"><span class="timer__num" data-unit="m">00</span><span class="timer__lbl">Mins</span></div>
+          <div class="timer__cell"><span class="timer__num" data-unit="s">00</span><span class="timer__lbl">Secs</span></div>
+        </div>
+        <a class="btn" href="#collection">Shop the deal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="heading"><p class="heading__eyebrow">Kind Words</p><h2 class="heading__title">Loved By Our Customers</h2></div>
+      <div class="quotes" data-reveal-group>
+        <figure class="quote" data-reveal style="margin:0"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote class="quote__text" style="margin-left:0;margin-right:0">The blazer fits like it was made for me, and it arrived two days early. Already planning my next order.</blockquote><figcaption><div class="quote__who">Sample review</div><div class="quote__role">Replace with a real customer review</div></figcaption></figure>
+        <figure class="quote" data-reveal style="margin:0"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote class="quote__text" style="margin-left:0;margin-right:0">Returns were genuinely painless. I swapped a size and had the new dress within the week.</blockquote><figcaption><div class="quote__who">Sample review</div><div class="quote__role">Replace with a real customer review</div></figcaption></figure>
+        <figure class="quote" data-reveal style="margin:0"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote class="quote__text" style="margin-left:0;margin-right:0">Lovely fabrics for the price. The linen set has become my whole summer wardrobe.</blockquote><figcaption><div class="quote__who">Sample review</div><div class="quote__role">Replace with a real customer review</div></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section newsletter">
+    <div class="wrap">
+      <p class="promo__script">Join the list</p>
+      <h2 class="newsletter__title">Get 10% Off Your First Order</h2>
+      <p>New arrivals, private sales and styling notes — once a week, no clutter.</p>
+      <form class="field-row" onsubmit="event.preventDefault();this.nextElementSibling.textContent='Thanks — check your inbox for your code.';this.reset();">
+        <label class="visually-hidden" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" placeholder="Your email address" required autocomplete="email">
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="form-note" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><div class="logo">Velora<span>.</span></div><p>Considered womenswear for every day — delivered free on orders over $25, with easy 7-day returns.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#collection">New arrivals</a></li><li><a href="#collection">Dresses</a></li><li><a href="#collection">Coats &amp; jackets</a></li><li><a href="#offers">Sale</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size guide</a></li><li><a href="#">Contact us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">Our story</a></li><li><a href="#">Journal</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li></ul></div>
+    </div>
+    <div class="footer__bar"><span>© 2026 Velora. Theme demo — imagery is AI generated.</span><span>Built for Shopify Online Store 2.0</span></div>
+  </div>
+</footer>
+
+<!-- Offer popup -->
+<div class="offer" id="OfferPopup" data-delay="3" data-minutes="15" data-code="VELORA20" role="dialog" aria-modal="true" aria-labelledby="OfferTitle">
+  <div class="offer__veil" data-offer-close></div>
+  <div class="offer__card">
+    <button class="offer__close" data-offer-close aria-label="Close offer"><svg><use href="#i-close"/></svg></button>
+    <div class="offer__media">
+      <span class="offer__burst">Extra<strong>20%</strong>Off</span>
+      <img src="../assets/demo-popup.jpg" alt="Delighted shopper holding colourful shopping bags" width="1050" height="1400">
+    </div>
+    <div class="offer__body">
+      <p class="offer__eyebrow">Wait — this one's for you</p>
+      <h2 class="offer__title" id="OfferTitle"><em>20% Off</em><br>Your First Order</h2>
+      <p class="offer__text">Unlock your private code now. It's held for you for the next few minutes only.</p>
+      <div class="offer__timer" aria-hidden="true">
+        <div class="timer__cell"><span class="timer__num" data-offer-m>15</span><span class="timer__lbl">Mins</span></div>
+        <div class="timer__cell"><span class="timer__num" data-offer-s>00</span><span class="timer__lbl">Secs</span></div>
+      </div>
+      <div class="offer__meter"><i></i></div>
+      <p class="offer__left">Your code is reserved until the timer runs out</p>
+      <form class="offer__form" action="#">
+        <label class="visually-hidden" for="offer-email">Email address</label>
+        <input id="offer-email" type="email" name="contact[email]" placeholder="Enter your email" required autocomplete="email">
+        <button class="btn" type="submit">Unlock 20%</button>
+      </form>
+      <div class="offer__code"><b>VELORA20</b><button class="btn" type="button" data-offer-copy data-copied="Copied">Copy code</button></div>
+      <button class="offer__skip" type="button" data-offer-close>No thanks, I'll pay full price</button>
+      <p class="offer__fine">One use per customer. Applies to full-price items.</p>
+    </div>
+  </div>
+</div>
+<button class="offer-tab" id="OfferTab" type="button" aria-label="Reopen your 20% offer">
+  <span class="offer-tab__dot">%</span> Your 20% is waiting <span class="offer-tab__time">15:00</span>
+</button>
+
+<script src="../assets/gsap.min.js"></script>
+<script src="../assets/ScrollTrigger.min.js"></script>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

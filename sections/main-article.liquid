@@ -1,0 +1,20 @@
+<div class="page-head">
+  <div class="wrap">
+    <h1>{{ article.title }}</h1>
+    <p class="crumbs">{{ article.published_at | date: format: 'date' }} · {{ article.author }}</p>
+  </div>
+</div>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="rte">
+      {%- if article.image -%}<p>{{ article.image | image_url: width: 1520 | image_tag: loading: 'eager', widths: '760, 1520', sizes: '(min-width: 760px) 760px, 100vw' }}</p>{%- endif -%}
+      {{ article.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Article"
+}
+{% endschema %}

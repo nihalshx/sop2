@@ -1,0 +1,26 @@
+<div class="page-head"><div class="wrap"><h1>{{ 'collections.all' | t }}</h1></div></div>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid-products" data-reveal-group>
+      {%- for collection in collections -%}
+        <a class="cat" href="{{ collection.url }}" data-reveal>
+          <div class="cat__media">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 800', sizes: '(min-width: 1024px) 25vw, 50vw' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          <h3 class="cat__title">{{ collection.title }}</h3>
+          <p class="cat__sub">{{ 'collections.count' | t: count: collection.products_count }}</p>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list"
+}
+{% endschema %}
